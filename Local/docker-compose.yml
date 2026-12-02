@@ -11,11 +11,22 @@ services:
     container_name: app-local
     environment:
       PORT: "3000"
-    ports:
-      - "8080:3000"
+    expose:
+      - "3000" 
     networks:
       - redes-net
     restart: unless-stopped
+  proxy:
+    image: nginx:alpine
+    container_name: proxy-nginx
+    depends_on:
+      - app-local
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - redes-net
 
 networks:
   redes-net:
