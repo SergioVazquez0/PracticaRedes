@@ -1,0 +1,26 @@
+# Apartado 3.1: solo la aplicación Local, en una red propia y publicada
+# en un puerto del host distinto del que usa el servidor (8080 -> 3000)
+#
+#   docker compose up -d --build
+#   http://localhost:8080
+
+services:
+  app-local:
+    build: .
+    image: redesia-local:1.5.0
+    container_name: app-local
+    environment:
+      PORT: "3000"
+    ports:
+      - "8080:3000"
+    networks:
+      - redes-net
+    restart: unless-stopped
+
+networks:
+  redes-net:
+    name: redes-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
